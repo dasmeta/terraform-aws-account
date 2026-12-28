@@ -774,3 +774,12 @@ variable "security_hub" {
     error_message = "Enabled corrective workflows cannot overlap on both a Security Hub control ID and an exact resource ID."
   }
 }
+
+variable "ebs_encryption_by_default" {
+  type = object({
+    enabled     = optional(bool, false) # Encrypt every new EBS volume in the provider's Region
+    kms_key_arn = optional(string)      # Customer managed default key; null keeps the AWS managed aws/ebs key
+  })
+  default     = {}
+  description = "Enables EBS encryption by default for the account in the provider's Region. Only new volumes are affected. A customer managed key must allow the service-linked roles that create volumes (Auto Scaling, EKS, Karpenter, EBS CSI) to use it."
+}
